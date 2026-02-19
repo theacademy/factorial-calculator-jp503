@@ -34,12 +34,18 @@ public class Factorial {
 		*/
 
 		//YOUR CODE STARTS HERE
+		 //Check if user input is of int type
+		 if (scanner.hasNextInt()) {
+			 this.num = scanner.nextInt();
 
-		return -1;
+			 //check if user input is between 1 to 10, if valid we return that number
+			 if (this.num >= 1 && this.num <= 10) return num;
+		 }
 
+		 // invalid input given, let the user know and return -1
+		 this.printStream.print("Invalid entry. Please enter an integer between 1 and 10, inclusive.");
+		 return -1;
 		//YOUR CODE ENDS HERE
-		 
-			
 	 }
 	
 	 
@@ -53,9 +59,10 @@ public class Factorial {
 		 
 		int result = 1;
 		//YOUR CODE STARTS HERE
-
- 
-
+		 // iterate from 1 to num inclusive to calculate the factorial of num
+		 for (int i = 1; i <= num; i++) {
+			 result *= i;
+		 }
 		//YOUR CODE ENDS HERE
 		this.printStream.print("The Factorial is: " + result);		
 		
